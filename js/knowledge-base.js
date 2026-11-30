@@ -21,7 +21,7 @@ const articles = articlesContainer
 
 // OPTIMIZATION ADDITION
 // Cache each article's element, searchable text, and category
-const articleData = articles.map(function(article) {
+const articleData = articles.map(function (article) {
     return {
         element: article,
         searchText: article.textContent.toLowerCase(),
@@ -44,27 +44,33 @@ function filterArticles() {
     // Read the selected category from the dropdown.
     const selectedCategory = categorySelect.value;
 
+    // OPTIMIZATION ADDITION
+    // Split the search into seperate keywords, each keyword must match for an article to display
+    const searchTerms = searchText.split(/\s+/).filter(Boolean);
+
     // Track how many articles match the current filters.
     let visibleCount = 0;
 
+    // OPTIMIZATION CHANGE: Use the cached text and category instead of repeatedly retrieving the values 
     // Check each article against the search text and category.
-    articles.forEach(function (article) {
-        // Read the article's text and category.
-        const articleText = article.textContent.toLowerCase();
-        const articleCategory = article.dataset.category;
+    articleData.forEach(function (article) {
 
-        // An article matches if its text contains the search term.
-        const matchesSearch = articleText.includes(searchText);
-
-        // The "all" option allows every category.
+        // Check whether the article matches the selected category
         const matchesCategory =
             selectedCategory === "all" ||
-            articleCategory === selectedCategory;
+            article.category === selectedCategory;
+
+
+        // OPTIMIZATION ADDITION
+        // Checks all search keywords against the cached article text
+        const matchesSearch = searchTerms.every(function (term) {
+            return article.searchText.includes(term);
+        });
 
         // Show the article only when it matches both filters.
         const shouldShow = matchesSearch && matchesCategory;
 
-        article.hidden = !shouldShow;
+        article.element.hidden = !shouldShow;
 
         // Count articles that remain visible.
         if (shouldShow) {
@@ -72,6 +78,7 @@ function filterArticles() {
         }
     });
 
+    // OPTIMIZATION CHANGE: Displays a clear message for both filtered and unfiltered results
     // Update the number of matching articles.
     if (resultCount !== null) {
         resultCount.textContent =
