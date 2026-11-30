@@ -1,3 +1,9 @@
+/*
+    OPTIMIZATION CHANGES:
+    Article information is cached when the page loads -> Reduces repeated DOM reads
+*/
+
+
 // Find the Knowledge Base search controls and article elements.
 const searchForm = document.querySelector("#search-form");
 const searchInput = document.querySelector("#search");
@@ -11,6 +17,24 @@ const noResultsMessage = document.querySelector("#no-results");
 const articles = articlesContainer
     ? Array.from(articlesContainer.querySelectorAll(".article"))
     : [];
+
+
+// OPTIMIZATION ADDITION
+// Cache each article's element, searchable text, and category
+const articleData = articles.map(function(article) {
+    return {
+        element: article,
+        searchText: article.textContent.toLowerCase(),
+        category: article.dataset.category
+    };
+}) 
+
+// OPTIMIZATION ADDITION
+// Stores total number of articles once instead of recalculating
+const totalArticles = articleData.length;
+// Store the debounce timer so previous scheduled search can be canceled while the user is typing
+let searchTimer;
+
 
 // Search articles by their text and the selected category.
 function filterArticles() {
