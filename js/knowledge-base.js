@@ -215,7 +215,7 @@ function showNetworkStatus(message, statusType) {
     networkStatus.textContent = message;
 
     // Apply the appropriate CSS class
-    networkStatus.className = "kb-network-status" + statusType;
+    networkStatus.className = "network-status" + statusType;
 
     // Make network notification visible
     networkStatus.hidden = false;
