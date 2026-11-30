@@ -26,21 +26,16 @@ const noResultsMessage = document.querySelector("#no-results");
 const searchLoading = document.querySelector("#search-loading");
 const networkStatus = document.querySelector("#network-status");
 
-// Get all articles displayed inside the articles container.
-const articles = articlesContainer
-    ? Array.from(articlesContainer.querySelectorAll(".article"))
-    : [];
-
-
-// OPTIMIZATION ADDITION:
 // Cache each article's element, searchable text, and category
-const articleData = articles.map(function (article) {
-    return {
-        element: article,
-        searchText: article.textContent.toLowerCase(),
-        category: article.dataset.category
-    };
-}) 
+const articleData = articlesContainer
+    ? Array.from(articlesContainer.querySelectorAll(".article")).map(function (article) {
+        return {
+            element: article,
+            searchText: article.textContent.toLowerCase(),
+            category: article.dataset.category
+        };
+    })
+    : [];
 
 // OPTIMIZATION ADDITION:
 // Stores total number of articles once instead of recalculating
