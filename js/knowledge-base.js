@@ -226,7 +226,7 @@ function showNetworkStatus(message, statusType) {
 window.addEventListener("offline", function () {
     showNetworkStatus(
         "You're offline. Showing saved help articles.",
-        "kb-offline"
+        "network-offline"
     );
 });
 
@@ -235,7 +235,7 @@ window.addEventListener("offline", function () {
 window.addEventListener("online", function () {
     showNetworkStatus(
         "You're back online. Your internet connection has been restored.",
-        "kb-online"
+        "network-online"
     );
 });
 
@@ -244,7 +244,7 @@ window.addEventListener("online", function () {
 if (!navigator.online) {
     showNetworkStatus(
         "You're offline. Showing saved help articles.",
-        "kb-offline"
+        "network-offline"
     );
 }
 
