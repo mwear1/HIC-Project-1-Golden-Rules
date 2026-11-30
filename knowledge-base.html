@@ -29,9 +29,28 @@
 
 <main>
     <h2 class="page-title">Knowledge Base</h2>
+
     <p class="page-description">
         Search help articles for answers to common IT questions and problems.
     </p>
+
+    <!-- ==========================================
+         STEP 4 ADDITION: OFFLINE / ONLINE STATUS
+         ==========================================
+
+         Displays a message when the user loses or
+         regains their internet connection.
+
+         JavaScript controls when this element appears.
+    -->
+    <div
+        id="network-status"
+        class="kb-network-status"
+        role="status"
+        aria-live="polite"
+        hidden>
+    </div>
+
 
     <!-- Search and category filters are applied using JavaScript. -->
     <section class="card">
@@ -74,19 +93,50 @@
             </button>
         </form>
 
+
         <!-- OPTIMIZATION:
              This live region is updated automatically when
              the search or category filter changes. -->
         <p id="result-count" role="status" aria-live="polite">
             Showing all 8 articles.
         </p>
+
+
+        <!-- ==========================================
+             STEP 4 ADDITION: BETTER WAITING EXPERIENCE
+             ==========================================
+
+             Displays a loading message and progress bar
+             while the search results are being updated.
+
+             The existing articles remain visible while
+             the search is waiting to be processed.
+        -->
+        <div
+            id="search-loading"
+            class="kb-loading-message"
+            role="status"
+            aria-live="polite"
+            hidden>
+
+            <p><strong>Updating search results...</strong></p>
+
+            <!-- Indeterminate progress bar communicates
+                 that the search is currently processing. -->
+            <progress aria-label="Updating search results"></progress>
+
+            <p>Please wait while your results are updated.</p>
+        </div>
+
     </section>
+
 
     <!-- The articles that the search function checks. -->
     <section class="card">
         <h2>Help Articles</h2>
 
         <div id="articles">
+
             <article class="article" data-category="accounts">
                 <h3>How to Reset Your Password</h3>
                 <p>
@@ -166,19 +216,23 @@
                 </p>
                 <p><strong>Category:</strong> Software</p>
             </article>
+
         </div>
+
 
         <!-- Shown only when no articles match the current filters. -->
 
-        <!-- OPTIMIZATION: 
-         Added live-region accessibility attributes so 
-         assistive technology can announce this message. -->
+        <!-- OPTIMIZATION:
+             Added live-region accessibility attributes so
+             assistive technology can announce this message. -->
         <p id="no-results" role="status" aria-live="polite" hidden>
             No articles match your search. Try different keywords or choose
             another category.
         </p>
+
     </section>
 </main>
+
 
 <!-- Apply the saved theme before loading the page's search functionality. -->
 <script src="js/settings.js"></script>
