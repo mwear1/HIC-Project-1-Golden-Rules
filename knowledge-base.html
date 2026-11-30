@@ -33,18 +33,29 @@
         Search help articles for answers to common IT questions and problems.
     </p>
 
-    <!-- Search and category filters are applied when Search is submitted. -->
+    <!-- Search and category filters are applied using JavaScript. -->
     <section class="card">
         <h2>Find an Article</h2>
 
         <form id="search-form">
             <label for="search">Search articles</label>
+
+            <!-- OPTIMIZATION:
+                 Connect the search field to an explanation of
+                 the automatic search behavior. -->
             <input
                 type="search"
                 id="search"
                 name="search"
                 placeholder="Try Wi-Fi, password, or printer..."
+                aria-describedby="search-help"
             >
+
+            <!-- OPTIMIZATION:
+                 Explain that results update as users type. -->
+            <p id="search-help">
+                Results update as you type or select a category.
+            </p>
 
             <label for="category">Filter by category</label>
             <select id="category" name="category">
@@ -57,12 +68,15 @@
 
             <!-- Submit the search using the button or Enter key. -->
             <button type="submit">Search</button>
+
             <button type="button" id="clear-search" class="button-secondary">
                 Clear Search
             </button>
         </form>
 
-        <!-- The JavaScript updates this after a search is submitted. -->
+        <!-- OPTIMIZATION:
+             This live region is updated automatically when
+             the search or category filter changes. -->
         <p id="result-count" role="status" aria-live="polite">
             Showing all 8 articles.
         </p>
@@ -154,8 +168,12 @@
             </article>
         </div>
 
-        <!-- Shown only when a submitted search finds no matches. -->
-        <p id="no-results" hidden>
+        <!-- Shown only when no articles match the current filters. -->
+
+        <!-- OPTIMIZATION: 
+         Added live-region accessibility attributes so 
+         assistive technology can announce this message. -->
+        <p id="no-results" role="status" aria-live="polite" hidden>
             No articles match your search. Try different keywords or choose
             another category.
         </p>
