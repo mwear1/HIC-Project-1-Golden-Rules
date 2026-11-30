@@ -7,7 +7,18 @@
 
     <!-- Load the shared stylesheet. -->
     <title>IT Help Desk - Knowledge Base</title>
+
+    <!-- Preloading the stylesheet -->
+    <link rel="preload" href="css/style.css" as="style">
+
+    <!-- Loading the stylesheet -->
     <link rel="stylesheet" href="css/style.css">
+
+    <!-- OPTIMIZATION:
+        Defer so parsing isnt interrupted 
+    -->
+    <script src="js/settings.js" defer></script>
+    <script src="js/knowledge-base.js" defer></script>
 </head>
 <body>
 
@@ -35,7 +46,7 @@
     </p>
 
     <!-- STATE ADDITION:
-         Displays a message when the user loses or regains their internet connection.
+        Displays a message when the user loses or regains their internet connection.
     -->
     <div id="network-status" class="network-status" role="status" 
     aria-live="polite" hidden></div>
