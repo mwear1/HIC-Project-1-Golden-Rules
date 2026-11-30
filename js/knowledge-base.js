@@ -128,7 +128,7 @@ function filterArticles() {
 // OPTIMIZATION ADDITION:
 // Debounce the search input to reduce repeated filtering
 // Filtering is scheduled after the user pauses typing 
-function debounceSearch() {
+function debounceSearch(delay) {
     // Cancel the previous scheduled filter operations
     clearTimeout(searchTimer);
 
@@ -138,30 +138,24 @@ function debounceSearch() {
     // Schedule filtering after a short pause from the user
     searchTimer = setTimeout(function () {
         filterArticles();
-    }, 300);
+    }, delay);
 }
 
 // OPTIMIZATION ADDITION:
 // Search automatically when the user types
 // Debounce function prevents filtering on every keystroke
 if (searchInput !== null) {
-    searchInput.addEventListener("input", debounceSearch);
+    searchInput.addEventListener("input", function () {
+        debounceSearch(300);
+    });
 }
 
 // OPTIMIZATION ADDITION:
 // Apply category filtering immediately when the category changes
 if (categorySelect !== null) {
     categorySelect.addEventListener("change", function () {
-        // Canceling any pending search operation
-        clearTimeout(searchTimer);
-
-        // STATE ADDITION:
-        showSearchLoading();
-
         // Apply after short delay to show state indicator
-        searchTimer = setTimeout(function () {
-            filterArticles();
-        }, 150);
+        debounceSearch(150);
     });
 }
 
@@ -169,17 +163,10 @@ if (categorySelect !== null) {
 // Preserve the Search button and Enter-key funtionality
 if (searchForm !== null) {
     searchForm.addEventListener("submit", function (event) {
+        // Prevent screen refresh
         event.preventDefault();
         clearTimeout(searchTimer);
         filterArticles();
-
-        // STATE ADDITION:
-        showSearchLoading();
-
-        // Apply after short delay to show state indicator
-        searchTimer = setTimeout(function () {
-            filterArticles();
-        }, 150);
     });
 }
 
