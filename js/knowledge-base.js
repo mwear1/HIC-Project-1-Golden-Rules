@@ -215,7 +215,7 @@ function showNetworkStatus(message, statusType) {
     networkStatus.textContent = message;
 
     // Apply the appropriate CSS class
-    networkStatus.className = "network-status" + statusType;
+    networkStatus.className = "network-status " + statusType;
 
     // Make network notification visible
     networkStatus.hidden = false;
@@ -241,7 +241,7 @@ window.addEventListener("online", function () {
 
 // STATE ADDITION:
 // Checks if page was opened while already offline
-if (!navigator.online) {
+if (!navigator.onLine) {
     showNetworkStatus(
         "You're offline. Showing saved help articles.",
         "network-offline"
