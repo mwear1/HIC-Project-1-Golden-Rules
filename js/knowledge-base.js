@@ -19,7 +19,7 @@ const articles = articlesContainer
     : [];
 
 
-// OPTIMIZATION ADDITION
+// OPTIMIZATION ADDITION:
 // Cache each article's element, searchable text, and category
 const articleData = articles.map(function (article) {
     return {
@@ -29,7 +29,7 @@ const articleData = articles.map(function (article) {
     };
 }) 
 
-// OPTIMIZATION ADDITION
+// OPTIMIZATION ADDITION:
 // Stores total number of articles once instead of recalculating
 const totalArticles = articleData.length;
 // Store the debounce timer so previous scheduled search can be canceled while the user is typing
@@ -44,7 +44,7 @@ function filterArticles() {
     // Read the selected category from the dropdown.
     const selectedCategory = categorySelect.value;
 
-    // OPTIMIZATION ADDITION
+    // OPTIMIZATION ADDITION:
     // Split the search into seperate keywords, each keyword must match for an article to display
     const searchTerms = searchText.split(/\s+/).filter(Boolean);
 
@@ -61,7 +61,7 @@ function filterArticles() {
             article.category === selectedCategory;
 
 
-        // OPTIMIZATION ADDITION
+        // OPTIMIZATION ADDITION:
         // Checks all search keywords against the cached article text
         const matchesSearch = searchTerms.every(function (term) {
             return article.searchText.includes(term);
@@ -81,10 +81,11 @@ function filterArticles() {
     // OPTIMIZATION CHANGE: Displays a clear message for both filtered and unfiltered results
     // Update the number of matching articles.
     if (resultCount !== null) {
-        resultCount.textContent =
-            visibleCount + (visibleCount === 1
-                ? " article found."
-                : " articles found.");
+        if (searchText === "" && selectedCategory === "all") {
+            resultCount.textContent = "Showing all " + totalArticles + " articles.";
+        } else {
+            resultCount.textContent = "Showing " + visibleCount + " of " + totalArticles + " articles.";
+        }
     }
 
     // Show a message when no articles match.
@@ -93,10 +94,44 @@ function filterArticles() {
     }
 }
 
-// Prevent the form from reloading the page when Search is clicked.
+// OPTIMIZATION ADDITION:
+// Debounce the search input to reduce repeated filtering
+// Filtering is scheduled after the user pauses typing for 180ms
+function debounceSearch() {
+    // Cancel the previous scheduled filter operations
+    clearTimeout(searchTimer);
+
+    // Schedule filtering after a short pause from the user
+    searchTimer = setTimeout(function () {
+        filterArticles();
+    }, 180);
+}
+
+// OPTIMIZATION ADDITION:
+// Search automatically when the user types
+// Debounce function prevents filtering on every keystroke
+if (searchInput !== null) {
+    searchInput.addEventListener("input", debounceSearch);
+}
+
+// OPTIMIZATION ADDITION:
+// Apply category filtering immediately when the category changes
+if (categorySelect !== null) {
+    categorySelect.addEventListener("change", function () {
+        // Canceling any pending search operation
+        clearTimeout(searchTimer);
+
+        // Applying the filters immediately
+        filterArticles();
+    });
+}
+
+
+// Preserve the Search button and Enter-key funtionality
 if (searchForm !== null) {
     searchForm.addEventListener("submit", function (event) {
         event.preventDefault();
+        clearTimeout(searchTimer);
         filterArticles();
     });
 }
@@ -104,6 +139,10 @@ if (searchForm !== null) {
 // Clear the search text and restore all articles.
 if (clearSearchButton !== null) {
     clearSearchButton.addEventListener("click", function () {
+        // OPTIMIZATION ADDITION:
+        // Cancel any pending searches before resetting
+        clearTimeout(searchTimer);
+
         searchInput.value = "";
         categorySelect.value = "all";
 
