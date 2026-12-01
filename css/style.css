@@ -295,14 +295,11 @@ body.dark-theme .article {
 }
 
 /* Ensure filtered articles stay hidden */
-.article[hidden] {
+/* Ensure hidden no-results messages stay hidden */
+.article[hidden], #no-results[hidden] {
     display: none !important;
 }
 
-/* Ensure hidden no-results messages stay hidden */
-#no-results[hidden] {
-    display: none !important;
-}
 
 /* No-results message when visible */
 body.dark-theme #no-results {
