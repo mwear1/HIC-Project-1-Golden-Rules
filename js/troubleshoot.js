@@ -13,6 +13,7 @@ let internet1 = document.getElementById("internet1");
 let internet2 = document.getElementById("internet2");
 let heat1 = document.getElementById("heat1");
 let heat2 = document.getElementById("heat2");
+const networkStatus = document.querySelector("#network-status");
 
 // Update troubleshooting steps whenever the user makes a selection.
 questionSelect.addEventListener("change", selectQuestion);
