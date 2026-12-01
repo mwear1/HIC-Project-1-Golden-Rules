@@ -133,3 +133,49 @@ function troubleshootHeat(){
     }
 }
 
+// ----------------------------------------------------------
+// STATE ADDITION: Offline / Online states
+// ----------------------------------------------------------
+
+// STATE ADDITION:
+// Display a network connection status message
+function showNetworkStatus(message, statusType) {
+    // Make sure the network status element exists
+    if (networkStatus === null) { return; }
+
+    // Update the message displayed to the user
+    networkStatus.textContent = message;
+
+    // Apply the appropriate CSS class
+    networkStatus.className = "network-status " + statusType;
+
+    // Make network notification visible
+    networkStatus.hidden = false;
+}
+
+// STATE ADDITION:
+// Display an offline message when connection is lost
+window.addEventListener("offline", function () {
+    showNetworkStatus(
+        "You're offline. Showing saved troubleshooting steps.",
+        "network-offline"
+    );
+});
+
+// STATE ADDITION:
+// Displays a message when connection returns
+window.addEventListener("online", function () {
+    showNetworkStatus(
+        "You're back online. Your internet connection has been restored.",
+        "network-online"
+    );
+});
+
+// STATE ADDITION:
+// Checks if page was opened while already offline
+if (!navigator.onLine) {
+    showNetworkStatus(
+        "You're offline. Showing saved troubleshooting steps.",
+        "network-offline"
+    );
+}
